@@ -15,16 +15,29 @@ export default function Contact() {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSent(false);
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setError('Please fill in every field before sending.');
-      setSent(false);
       return;
     }
     setError('');
-    setSent(true);
-    setForm(INITIAL);
+    setSending(true);
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ 'form-name': 'contact', ...form }).toString(),
+      });
+      if (!res.ok) throw new Error('Request failed');
+      setSent(true);
+      setForm(INITIAL);
+    } catch {
+      setError('Sorry, your message was not sent. Please try again or email us.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
