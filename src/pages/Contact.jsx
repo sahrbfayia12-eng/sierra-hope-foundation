@@ -57,7 +57,9 @@ export default function Contact() {
             {error && <p className="contact-form__note contact-form__note--error">{error}</p>}
             {sent && <p className="contact-form__note contact-form__note--ok">Thank you — your message has been received.</p>}
 
-            <button type="submit" className="btn btn--ember">Send Message</button>
+            <button type="submit" className="btn btn--ember" disabled={sending}>
+              {sending ? 'Sending…' : 'Send Message'}
+            </button>
           </form>
 
           <aside className="contact-info">
