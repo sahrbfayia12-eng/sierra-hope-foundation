@@ -41,7 +41,7 @@ export default function Contact() {
       {/* Contact form + info section */}
       <section className="section section--paper">
         <div className="container contact-grid">
-          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+          <form className="contact-form" name="contact" onSubmit={handleSubmit} noValidate>
             <span className="eyebrow">Send Us a Message</span>
             <h2>Start the conversation</h2>
 
