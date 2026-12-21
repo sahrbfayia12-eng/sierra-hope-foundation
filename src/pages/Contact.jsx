@@ -10,6 +10,7 @@ export default function Contact() {
   const [form, setForm] = useState(INITIAL);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
 
   const handleChange = (e) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
